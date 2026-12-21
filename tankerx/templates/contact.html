@@ -1,0 +1,49 @@
+{% extends "base.html" %}
+{% from "_macros.html" import field %}
+{% block title %}Contact us | TankerX{% endblock %}
+
+{% block content %}
+<section class="page-head">
+  <div class="container"><h1>Contact us</h1><p>Bulk supply, apartment contracts, feedback or driver partnerships. We reply within one working day.</p></div>
+</section>
+<div class="container wizard-wrap">
+  <div class="grid" style="grid-template-columns:1.4fr 1fr;gap:24px;align-items:start" id="contactGrid">
+    <div class="panel">
+      <form id="contactForm" novalidate data-topic="{{ topic }}">
+        <div id="formAlert"></div>
+        <div class="form-grid">
+          {{ field('name', 'Your name', autocomplete='name') }}
+          <div class="field" data-field="topic">
+            <label for="topic">Topic</label>
+            <select class="select" id="topic" name="topic">
+              <option value="general">General question</option>
+              <option value="bulk">Bulk / apartment supply</option>
+              <option value="complaint">Complaint or feedback</option>
+              <option value="partner">Drive with us</option>
+            </select>
+            <span class="field-error" role="alert"></span>
+          </div>
+          {{ field('email', 'Email', type='email', autocomplete='email', optional=True) }}
+          {{ field('phone', 'Mobile number', type='tel', autocomplete='tel', optional=True) }}
+          <div class="field full" data-field="message">
+            <label for="message">Message</label>
+            <textarea class="textarea" id="message" name="message" maxlength="1000" placeholder="How can we help?"></textarea>
+            <span class="field-error" role="alert"></span>
+          </div>
+        </div>
+        <button class="btn btn-primary" type="submit" id="submitBtn">Send message</button>
+      </form>
+    </div>
+    <div class="card">
+      <h3>Reach us directly</h3>
+      <dl class="kv" style="margin-top:14px">
+        <div><dt>Phone</dt><dd>{{ biz.phone }}</dd></div>
+        <div><dt>Email</dt><dd>{{ biz.email }}</dd></div>
+        <div><dt>Hours</dt><dd>{{ biz.hours }}</dd></div>
+        <div><dt>City</dt><dd>Bengaluru</dd></div>
+      </dl>
+    </div>
+  </div>
+</div>
+{% endblock %}
+{% block scripts %}<script src="{{ url_for('static', filename='js/contact.js') }}"></script>{% endblock %}

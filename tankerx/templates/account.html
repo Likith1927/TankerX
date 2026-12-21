@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% block title %}My orders | TankerX{% endblock %}
+
+{% block content %}
+<section class="page-head">
+  <div class="container"><h1>Hi, {{ current_user.name.split(' ')[0] }}</h1><p>Your TankerX orders, newest first.</p></div>
+</section>
+<div class="container wizard-wrap">
+  <div style="display:flex;justify-content:flex-end;margin-bottom:16px">
+    <a class="btn btn-accent" href="{{ url_for('pages.order') }}">New order</a>
+  </div>
+  <div id="orders" class="grid"><div class="loading-row"><div class="spinner dark"></div> Loading your orders…</div></div>
+  <div class="panel" id="addresses" style="margin-top:28px"></div>
+</div>
+{% endblock %}
+{% block scripts %}<script src="{{ url_for('static', filename='js/account.js') }}"></script>
+<script src="{{ url_for('static', filename='js/addresses.js') }}"></script>{% endblock %}

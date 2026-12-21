@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+{% block title %}Order a water tanker | TankerX Bengaluru{% endblock %}
+
+{% block content %}
+<section class="page-head">
+  <div class="container">
+    <h1>Order a water tanker</h1>
+    <p>Bengaluru delivery · see your exact price before you confirm.</p>
+  </div>
+</section>
+
+<div class="container wizard-wrap">
+  <noscript><div class="alert error">Please enable JavaScript to place an order, or call us on {{ biz.phone }}.</div></noscript>
+  <div class="wizard" id="wizard"
+       data-user-name="{{ current_user.name if current_user else '' }}"
+       data-user-phone="{{ current_user.phone if current_user else '' }}"
+       data-user-email="{{ current_user.email if current_user else '' }}">
+    <div>
+      <div class="progress" id="progress" aria-label="Progress"></div>
+      <div id="panels"><div class="panel"><div class="loading-row"><div class="spinner dark"></div> Loading…</div></div></div>
+    </div>
+    <aside class="summary" id="summary" aria-live="polite"></aside>
+  </div>
+</div>
+{% endblock %}
+
+{% block scripts %}<script src="{{ url_for('static', filename='js/order.js') }}"></script>{% endblock %}

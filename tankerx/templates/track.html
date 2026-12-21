@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+{% from "_macros.html" import field %}
+{% block title %}Track your order | TankerX{% endblock %}
+
+{% block content %}
+<section class="page-head">
+  <div class="container"><h1>Track your order</h1><p>Enter your order number and the mobile number you used to book.</p></div>
+</section>
+<div class="container wizard-wrap">
+  <div class="panel" style="max-width:620px;margin:0 auto 24px">
+    <form id="trackForm" novalidate>
+      <div class="form-grid">
+        {{ field('code', 'Order number', placeholder='e.g. TX261220-AB3KX', autocomplete='off', maxlength='20') }}
+        {{ field('phone', 'Mobile number', type='tel', placeholder='10-digit mobile', autocomplete='tel') }}
+      </div>
+      <div id="trackAlert"></div>
+      <button class="btn btn-primary" type="submit" id="trackBtn">Track order</button>
+    </form>
+  </div>
+  <div id="result"></div>
+</div>
+{% endblock %}
+
+{% block scripts %}<script src="{{ url_for('static', filename='js/track.js') }}"></script>{% endblock %}

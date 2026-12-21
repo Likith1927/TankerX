@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+{% block title %}Water planner &amp; budget | TankerX Bengaluru{% endblock %}
+{% block desc %}Estimate how long your water lasts and how many tankers you need per month in Bengaluru.{% endblock %}
+{% block content %}
+<section class="page-head"><div class="container"><h1>Water planner</h1>
+  <p>Estimate your daily use, how long your storage lasts, and what tankers will cost each month.</p></div></section>
+<div class="container wizard-wrap">
+  <div class="grid" style="grid-template-columns:1fr 1fr;gap:24px;align-items:start" id="plannerGrid">
+    <div class="panel">
+      <h2>Your household</h2>
+      <p class="sub">Uses about 135 litres per person per day, a common urban planning figure. Real use varies.</p>
+      <div class="form-grid">
+        <div class="field"><label for="pp">People</label><input class="input" id="pp" type="number" min="1" max="5000" value="4"></div>
+        <div class="field"><label for="pst">Storage tank / sump (litres)</label><input class="input" id="pst" type="number" min="0" max="500000" step="500" value="2000"></div>
+        <div class="field"><label for="plv">Water in storage now (%)</label><input class="input" id="plv" type="number" min="0" max="100" value="50"></div>
+        <div class="field"><label for="pwt">Water type</label>
+          <select class="select" id="pwt"><option value="borewell">Borewell (all uses)</option><option value="treated">Treated (drinking/cooking)</option></select></div>
+      </div>
+    </div>
+    <div class="panel" id="plannerOut" aria-live="polite"></div>
+  </div>
+  <div class="panel" id="budgetBox" style="margin-top:24px"></div>
+</div>
+{% endblock %}
+{% block scripts %}<script src="{{ url_for('static', filename='js/planner.js') }}"></script>{% endblock %}

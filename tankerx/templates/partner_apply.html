@@ -1,0 +1,47 @@
+{% extends "base.html" %}
+{% from "_macros.html" import field %}
+{% block title %}Become a TankerX partner | Bengaluru tanker businesses{% endblock %}
+{% block content %}
+<section class="page-head">
+  <div class="container"><h1>Become a TankerX partner</h1>
+    <p>List your tanker business in Bengaluru and receive orders from customers. Applications are reviewed by TankerX before going live.</p></div>
+</section>
+<div class="container wizard-wrap">
+  <div class="panel" style="max-width:820px;margin-inline:auto">
+    <form id="partnerApply" novalidate>
+      <div id="formAlert"></div>
+      <div class="form-grid">
+        {{ field('business_name', 'Business name', autocomplete='organization') }}
+        {{ field('owner_name', 'Owner / manager name', autocomplete='name') }}
+        {{ field('email', 'Business email', type='email', autocomplete='email', hint='You will log in with this.') }}
+        {{ field('phone', 'Mobile number', type='tel', autocomplete='tel') }}
+        {{ field('password', 'Password', type='password', autocomplete='new-password', hint='8+ characters, letters and numbers.') }}
+        {{ field('address', 'Yard / office address in Bengaluru', autocomplete='street-address') }}
+      </div>
+      <h3 class="group">Tanker sizes you operate</h3>
+      <div class="field" data-field="size_ids"><div class="chips-check">
+        {% for s in sizes %}<label class="check-pill"><input type="checkbox" name="size_ids" value="{{ s.id }}"><span>{{ s.label }} · {{ '{:,}'.format(s.litres) }} L</span></label>{% endfor %}
+      </div><span class="field-error" role="alert"></span></div>
+      <h3 class="group">Water you supply</h3>
+      <div class="field" data-field="water_codes"><div class="chips-check">
+        {% for w in waters %}<label class="check-pill"><input type="checkbox" name="water_codes" value="{{ w.code }}"><span>{{ w.name }}</span></label>{% endfor %}
+      </div><span class="field-error" role="alert"></span></div>
+      <h3 class="group">Areas you deliver to</h3>
+      <div class="field" data-field="area_ids">
+        <div class="chips-check area-pick">
+          {% for a in areas %}<label class="check-pill"><input type="checkbox" name="area_ids" value="{{ a.id }}"><span>{{ a.name }}</span></label>{% endfor %}
+        </div><span class="field-error" role="alert"></span></div>
+      <div class="field full" data-field="about" style="margin-top:18px">
+        <label for="about">About your business <span class="opt">(optional)</span></label>
+        <textarea class="textarea" id="about" name="about" maxlength="400" placeholder="Years in business, fleet size, water source"></textarea>
+      </div>
+      <div class="field" data-field="accept_terms">
+        <label class="check-line"><input type="checkbox" id="accept_terms" name="accept_terms"> I confirm the details are true and I accept the <a href="{{ url_for('pages.terms') }}" target="_blank">terms</a>.</label>
+        <span class="field-error" role="alert"></span>
+      </div>
+      <button class="btn btn-primary" type="submit" id="submitBtn">Submit application</button>
+    </form>
+  </div>
+</div>
+{% endblock %}
+{% block scripts %}<script src="{{ url_for('static', filename='js/partner-auth.js') }}"></script>{% endblock %}

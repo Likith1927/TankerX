@@ -1,0 +1,37 @@
+{% extends "base.html" %}
+{% block title %}{% if kind == 'terms' %}Terms of service{% else %}Privacy policy{% endif %} | TankerX{% endblock %}
+
+{% block content %}
+<section class="page-head">
+  <div class="container"><h1>{% if kind == 'terms' %}Terms of service{% else %}Privacy policy{% endif %}</h1><p>Template text. Have it reviewed by a qualified professional before launch.</p></div>
+</section>
+<div class="container wizard-wrap">
+  <div class="panel legal">
+  {% if kind == 'terms' %}
+    <h2>1. Service</h2>
+    <p>TankerX lets you order water tanker deliveries within Bengaluru. Orders are accepted subject to tanker availability and confirmation by our team.</p>
+    <h2>2. Prices and payment</h2>
+    <p>The total shown before you confirm includes the tanker price, any area surcharge and any express fee. Payment is due on delivery unless you chose online payment.</p>
+    <h2>3. Delivery</h2>
+    <p>Delivery happens within the slot you select. Someone must be reachable on the mobile number provided, and the delivery point must be accessible to a tanker truck. Delays can occur because of traffic, weather or access issues.</p>
+    <h2>4. Cancellations</h2>
+    <p>You may cancel before an order is dispatched. Once a tanker is on its way, please call us. Refunds for online payments are processed by our team after cancellation.</p>
+    <h2>5. Water use</h2>
+    <p>Borewell and construction water is not intended for drinking. Choose treated water for cooking and drinking.</p>
+    <h2>6. Liability</h2>
+    <p>Our liability is limited to the amount paid for the affected order, to the extent permitted by law.</p>
+  {% else %}
+    <h2>What we collect</h2>
+    <p>Name, mobile number, optional email, delivery address, order details, and (if you create an account) a securely hashed password.</p>
+    <h2>How we use it</h2>
+    <p>To fulfil and track your orders, contact you about deliveries, provide support and improve our service. We do not sell your personal data.</p>
+    <h2>Who sees it</h2>
+    <p>Our operations team and the driver assigned to your order (name, address, phone) can see the details needed to deliver.</p>
+    <h2>Your choices</h2>
+    <p>Contact us at {{ biz.email }} to access, correct or delete your data.</p>
+    <h2>Cookies</h2>
+    <p>We use a single session cookie to keep you logged in and protect forms from forgery. We do not use advertising cookies.</p>
+  {% endif %}
+  </div>
+</div>
+{% endblock %}

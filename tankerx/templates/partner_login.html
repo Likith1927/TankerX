@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+{% from "_macros.html" import field %}
+{% block title %}Partner login | TankerX{% endblock %}
+{% block content %}
+<div class="auth-wrap">
+  <div class="auth-card">
+    <h1>Partner login</h1>
+    <p class="sub">For tanker businesses on TankerX: manage incoming orders and your drivers.</p>
+    <form id="partnerLogin" novalidate>
+      <div id="formAlert"></div>
+      {{ field('email', 'Business email', type='email', autocomplete='email') }}
+      {{ field('password', 'Password', type='password', autocomplete='current-password') }}
+      <button class="btn btn-primary btn-block" type="submit" id="submitBtn">Log in</button>
+    </form>
+    <p class="center muted" style="margin:18px 0 0">New business? <a href="{{ url_for('market_pages.partner_apply_page') }}">Apply to become a partner</a></p>
+  </div>
+</div>
+{% endblock %}
+{% block footer %}{% endblock %}
+{% block scripts %}<script src="{{ url_for('static', filename='js/partner-auth.js') }}"></script>{% endblock %}

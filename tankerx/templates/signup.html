@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+{% from "_macros.html" import field %}
+{% block title %}Create account | TankerX{% endblock %}
+
+{% block content %}
+<div class="auth-wrap">
+  <div class="auth-card">
+    <h1>Create your account</h1>
+    <p class="sub">Save your details, track orders and reorder faster.</p>
+    <form id="signupForm" novalidate data-next="{{ next }}">
+      <div id="formAlert"></div>
+      {{ field('name', 'Full name', autocomplete='name') }}
+      {{ field('email', 'Email', type='email', placeholder='you@example.com', autocomplete='email') }}
+      {{ field('phone', 'Mobile number', type='tel', placeholder='10-digit mobile', autocomplete='tel') }}
+      {{ field('password', 'Password', type='password', autocomplete='new-password', hint='At least 8 characters, mixing letters and numbers.') }}
+      <button class="btn btn-primary btn-block" type="submit" id="submitBtn">Create account</button>
+    </form>
+    <p class="center muted" style="margin:18px 0 0">Already registered? <a href="{{ url_for('pages.login', next=next) }}">Log in</a></p>
+  </div>
+</div>
+{% endblock %}
+{% block footer %}{% endblock %}
+{% block scripts %}<script src="{{ url_for('static', filename='js/auth.js') }}"></script>{% endblock %}

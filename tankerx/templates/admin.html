@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+{% from "_macros.html" import logo %}
+{% block title %}Admin | TankerX{% endblock %}
+{% block head %}<link rel="stylesheet" href="{{ url_for('static', filename='css/admin.css') }}"><meta name="robots" content="noindex">{% endblock %}
+{% block bodyclass %}admin{% endblock %}
+{% block header %}{% endblock %}
+{% block footer %}{% endblock %}
+
+{% block content %}
+<div class="admin-shell">
+  <aside class="admin-side">
+    <a class="brand" href="/">{{ logo() }}<span>Tanker<b>X</b></span></a>
+    <nav id="adminNav" aria-label="Admin">
+      <a href="#dashboard" data-tab="dashboard">Dashboard</a>
+      <a href="#orders" data-tab="orders">Orders</a>
+      <a href="#drivers" data-tab="drivers">Drivers</a>
+      <a href="#pricing" data-tab="pricing">Pricing &amp; slots</a>
+      <a href="#areas" data-tab="areas">Service areas</a>
+      <a href="#messages" data-tab="messages">Messages <span class="count hide" id="msgCount"></span></a>
+      <a href="#customers" data-tab="customers">Customers</a>
+    </nav>
+    <div class="side-foot">
+      <div class="muted">{{ current_user.name }}<br><small>{{ current_user.email }}</small></div>
+      <button class="btn btn-light btn-sm" type="button" data-logout>Log out</button>
+    </div>
+  </aside>
+  <section class="admin-main">
+    <div id="tab"><div class="loading-row"><div class="spinner dark"></div> Loading…</div></div>
+  </section>
+</div>
+{% endblock %}
+{% block scripts %}<script src="{{ url_for('static', filename='js/admin.js') }}"></script>{% endblock %}

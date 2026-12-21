@@ -1,0 +1,47 @@
+{% extends "base.html" %}
+{% block title %}{{ p.name }} | TankerX providers{% endblock %}
+
+{% block content %}
+<section class="page-head">
+  <div class="container">
+    <p><a href="{{ url_for('market_pages.providers_page') }}" style="color:#b9d0e2">← All providers</a></p>
+    <h1>{{ p.name }}</h1>
+    <p>{{ p.tagline }}</p>
+  </div>
+</section>
+<div class="container wizard-wrap">
+  <div class="grid" style="grid-template-columns:1.5fr 1fr;gap:24px;align-items:start" id="providerGrid">
+    <div class="panel">
+      <p>
+        <span class="kind-badge kind-{{ p.kind }}">{{ p.kind_label }}</span>
+        {% if p.is_demo %}<span class="kind-badge kind-demo">Demo partner</span>{% endif %}
+      </p>
+      <p>{{ p.description }}</p>
+      <dl class="kv">
+        {% if p.sizes_text %}<div><dt>Tanker sizes</dt><dd>{{ p.sizes_text }}</dd></div>{% endif %}
+        {% if p.services_text %}<div><dt>Services</dt><dd>{{ p.services_text }}</dd></div>{% endif %}
+        {% if p.coverage_text %}<div><dt>Coverage</dt><dd>{{ p.coverage_text }}</dd></div>{% endif %}
+        {% if p.hours %}<div><dt>Hours</dt><dd>{{ p.hours }}</dd></div>{% endif %}
+        {% if p.address %}<div><dt>Address</dt><dd>{{ p.address }}</dd></div>{% endif %}
+      </dl>
+      {% if p.areas %}<h3 class="group">Areas served</h3>
+        <div class="chips">{% for a in p.areas %}<span class="chip">{{ a }}</span>{% endfor %}</div>{% endif %}
+    </div>
+    <aside class="card">
+      {% if p.accepts_orders %}
+        <h3>Order through TankerX</h3>
+        <p class="muted">Pick a slot, see the exact price and track delivery. This partner fulfils the order.</p>
+        <a class="btn btn-accent btn-block" href="{{ url_for('pages.order', provider=p.id) }}">Order from this partner</a>
+        {% if p.is_demo %}<p class="muted tiny" style="margin-top:12px">Demo partner: a sample business for demonstrating the flow. No real tanker will arrive.</p>{% endif %}
+      {% else %}
+        <h3>Contact directly</h3>
+        <p class="muted">Listed from public information. Not a TankerX partner; orders are not sent to them from this site.</p>
+        {% if p.phone %}<a class="btn btn-primary btn-block" href="tel:{{ p.phone.split('/')[0]|replace(' ', '') }}">Call {{ p.phone }}</a>{% endif %}
+        {% if p.website %}<a class="btn btn-ghost btn-block" style="margin-top:10px" href="{{ p.website }}" target="_blank" rel="noopener noreferrer">Visit website</a>{% endif %}
+        {% if p.email %}<a class="btn btn-ghost btn-block" style="margin-top:10px" href="mailto:{{ p.email }}">Email</a>{% endif %}
+        {% if p.source_url %}<p class="muted tiny" style="margin-top:14px">Source: <a href="{{ p.source_url }}" target="_blank" rel="noopener noreferrer">public page</a>{% if p.verified_on %}, checked {{ p.verified_on }}{% endif %}. Details may have changed; please confirm before booking.</p>{% endif %}
+      {% endif %}
+    </aside>
+  </div>
+</div>
+{% endblock %}

@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+{% block title %}Partner dashboard | TankerX{% endblock %}
+{% block head %}<meta name="robots" content="noindex">{% endblock %}
+{% block header %}
+<header class="site-header"><nav class="container nav" aria-label="Partner">
+  <a class="brand" href="/">{% from "_macros.html" import logo %}{{ logo() }}<span>Tanker<b>X</b> <small class="muted">Partner</small></span></a>
+  <div class="nav-actions"><span class="muted" id="pName">{{ provider.name }}</span>
+    <button class="btn btn-ghost btn-sm" type="button" id="pLogout">Log out</button></div>
+</nav></header>
+{% endblock %}
+{% block content %}
+<section class="page-head"><div class="container"><h1>Partner dashboard</h1><p id="pSub">{{ provider.name }}</p></div></section>
+<div class="container wizard-wrap">
+  <div id="pBanner"></div>
+  <div class="stat-row" id="pStats"></div>
+  <div class="tabs" role="tablist">
+    <button class="tab active" data-tab="open" type="button">Open orders</button>
+    <button class="tab" data-tab="done" type="button">Completed</button>
+    <button class="tab" data-tab="drivers" type="button">My drivers</button>
+  </div>
+  <div id="pBody" class="grid"><div class="loading-row"><div class="spinner dark"></div> Loading…</div></div>
+</div>
+{% endblock %}
+{% block scripts %}<script src="{{ url_for('static', filename='js/partner.js') }}"></script>{% endblock %}

@@ -1,0 +1,77 @@
+{% extends "base.html" %}
+{% block title %}Water tanker providers in Bengaluru | TankerX{% endblock %}
+{% block desc %}Browse TankerX partner tanker businesses and real Bengaluru water tanker suppliers, with contact details and sources.{% endblock %}
+
+{% block content %}
+<section class="page-head">
+  <div class="container">
+    <h1>Water tanker providers in Bengaluru</h1>
+    <p>TankerX partners you can order from here, plus real suppliers listed from their public pages.</p>
+  </div>
+</section>
+
+<div class="container wizard-wrap">
+  <div class="notice">
+    <strong>How this directory works.</strong>
+    <b>TankerX partners</b> take orders through this website. <b>Listed providers</b> are real businesses shown from their public
+    websites or news reports. They are <b>not TankerX partners</b>, so call or visit them directly; TankerX does not send orders to them.
+  </div>
+
+  <form class="filters panel" method="get" action="{{ url_for('market_pages.providers_page') }}">
+    <div class="field"><label for="q">Search</label>
+      <input class="input" id="q" name="q" value="{{ q }}" placeholder="Name, area or service" maxlength="60"></div>
+    <div class="field"><label for="kind">Type</label>
+      <select class="select" id="kind" name="kind">
+        <option value="all">All types</option>
+        {% for k, label in kinds.items() %}<option value="{{ k }}" {% if kind == k %}selected{% endif %}>{{ label }}</option>{% endfor %}
+      </select></div>
+    <div class="field"><label for="area">Delivers to</label>
+      <select class="select" id="area" name="area">
+        <option value="">Anywhere in Bengaluru</option>
+        {% for a in areas %}<option value="{{ a.id }}" {% if area_id == a.id %}selected{% endif %}>{{ a.name }}</option>{% endfor %}
+      </select></div>
+    <button class="btn btn-primary" type="submit">Search</button>
+  </form>
+
+  <p class="muted" style="margin:18px 2px">
+    {{ providers|length }} result{{ '' if providers|length == 1 else 's' }} ·
+    {{ counts.partners }} TankerX partners · {{ counts.listed }} listed providers
+  </p>
+
+  {% if providers %}
+  <div class="grid provider-grid">
+    {% for p in providers %}
+    <article class="card provider-card {{ 'is-partner' if p.accepts_orders else '' }}">
+      <header>
+        <span class="kind-badge kind-{{ p.kind }}">{{ p.kind_label }}</span>
+        {% if p.is_demo %}<span class="kind-badge kind-demo">Demo</span>{% endif %}
+      </header>
+      <h3><a href="{{ url_for('market_pages.provider_page', slug=p.slug) }}">{{ p.name }}</a></h3>
+      <p class="muted">{{ p.tagline }}</p>
+      <dl class="kv small">
+        {% if p.sizes_text %}<div><dt>Sizes</dt><dd>{{ p.sizes_text }}</dd></div>{% endif %}
+        {% if p.phone %}<div><dt>Phone</dt><dd><a href="tel:{{ p.phone.split('/')[0]|replace(' ', '') }}">{{ p.phone }}</a></dd></div>{% endif %}
+      </dl>
+      <footer>
+        {% if p.accepts_orders %}
+          <a class="btn btn-accent btn-sm" href="{{ url_for('pages.order', provider=p.id) }}">Order via TankerX</a>
+        {% else %}
+          <span class="muted tiny">Listed publicly · not a TankerX partner</span>
+        {% endif %}
+        <a class="btn btn-ghost btn-sm" href="{{ url_for('market_pages.provider_page', slug=p.slug) }}">Details</a>
+      </footer>
+    </article>
+    {% endfor %}
+  </div>
+  {% else %}
+    <div class="card empty-state"><h3>No providers match</h3><p>Try a different area or clear the search.</p>
+      <a class="btn btn-ghost" href="{{ url_for('market_pages.providers_page') }}">Clear filters</a></div>
+  {% endif %}
+
+  <div class="card partner-cta">
+    <div><h3>Run a water tanker business in Bengaluru?</h3>
+      <p class="muted" style="margin:0">Become a TankerX partner: get orders from customers, manage your own drivers and slots.</p></div>
+    <a class="btn btn-primary" href="{{ url_for('market_pages.partner_apply_page') }}">Become a partner</a>
+  </div>
+</div>
+{% endblock %}

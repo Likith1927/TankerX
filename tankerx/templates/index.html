@@ -1,0 +1,171 @@
+{% extends "base.html" %}
+{% from "_macros.html" import icon %}
+
+{% block content %}
+<section class="hero">
+  <div class="container hero-grid">
+    <div>
+      <span class="eyebrow">Bengaluru only · 6 AM – 9 PM, all days</span>
+      <h1>Water tankers, delivered to <em>your gate.</em></h1>
+      <p class="lead">Order borewell, treated or construction water in under two minutes. See the full price upfront, pick a delivery slot and follow your tanker until it arrives.</p>
+
+      <form class="quick-order" action="{{ url_for('pages.order') }}" method="get">
+        <div>
+          <label for="qo-area">Your area</label>
+          <select class="select" id="qo-area" name="area" required>
+            <option value="">Select area</option>
+            {% for zone, z in zones %}
+              <optgroup label="{{ zone }}">
+                {% for a in z.areas %}<option value="{{ a.id }}">{{ a.name }}</option>{% endfor %}
+              </optgroup>
+            {% endfor %}
+          </select>
+        </div>
+        <div>
+          <label for="qo-size">Tanker size</label>
+          <select class="select" id="qo-size" name="size">
+            {% for s in sizes %}<option value="{{ s.id }}" {% if s.litres == 6000 %}selected{% endif %}>{{ '{:,}'.format(s.litres) }} litres</option>{% endfor %}
+          </select>
+        </div>
+        <button class="btn btn-accent" type="submit">See price</button>
+      </form>
+
+      <div class="hero-badges">
+        <span>Fixed upfront pricing</span><span>Choose your time slot</span><span>Live order status</span>
+      </div>
+    </div>
+    <div class="hero-art">
+      {% include "_truck.html" %}
+      <div class="float-chip c1"><i></i>Slots from 6 AM</div>
+      <div class="float-chip c2">{{ icon('check') }} Pay on delivery</div>
+    </div>
+  </div>
+  <svg class="wave" viewBox="0 0 1440 70" preserveAspectRatio="none" aria-hidden="true"><path d="M0 40c240 40 480 40 720 10s480-30 720 10v10H0z" fill="#f6fafc"/></svg>
+</section>
+
+<section class="section tight" id="how">
+  <div class="container">
+    <div class="section-head">
+      <span class="eyebrow">How it works</span>
+      <h2>From tap to tanker in four steps</h2>
+    </div>
+    <div class="grid grid-4">
+      <div class="card step"><div class="num">1</div><h3>Choose water &amp; size</h3><p>Pick borewell, treated or construction water and a tanker from {{ '{:,}'.format(sizes[0].litres) }} to {{ '{:,}'.format(sizes[-1].litres) }} litres.</p></div>
+      <div class="card step"><div class="num">2</div><h3>Enter your address</h3><p>Select your Bengaluru area and pincode. We confirm instantly that we deliver to you.</p></div>
+      <div class="card step"><div class="num">3</div><h3>Pick a slot &amp; pay</h3><p>Choose a delivery window. Pay cash or UPI on delivery. No payment needed to book.</p></div>
+      <div class="card step"><div class="num">4</div><h3>Track your tanker</h3><p>Follow the order from confirmation to dispatch. Once dispatched, you can see your driver's name and vehicle number.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="section alt" id="water">
+  <div class="container">
+    <div class="section-head">
+      <span class="eyebrow">Water types</span>
+      <h2>The right water for the job</h2>
+      <p>Different needs, different water. Pick what suits you and we price it transparently.</p>
+    </div>
+    <div class="grid grid-3">
+      {% for w in waters %}
+      <article class="card water-card {{ w.code }}">
+        <span class="tag">{% if w.multiplier > 1 %}Premium{% elif w.multiplier < 1 %}Bulk value{% else %}Everyday{% endif %}</span>
+        <h3>{{ w.name }}</h3>
+        <p>{{ w.description }}</p>
+      </article>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<section class="section" id="pricing">
+  <div class="container">
+    <div class="section-head">
+      <span class="eyebrow">Pricing</span>
+      <h2>Clear prices. No surprises at the gate.</h2>
+      <p>Price per tanker, by size and water type. Your exact total, including any area surcharge, is shown before you book.</p>
+    </div>
+    <div class="table-wrap">
+      <table class="price-table">
+        <thead>
+          <tr><th scope="col">Tanker</th>{% for w in waters %}<th scope="col">{{ w.name }}</th>{% endfor %}</tr>
+        </thead>
+        <tbody>
+          {% for row in matrix %}
+          <tr>
+            <th scope="row" style="font-weight:700">{{ row.size.label }} · {{ '{:,}'.format(row.size.litres) }} L<small class="muted" style="display:block;font-weight:500">{{ row.size.blurb }}</small></th>
+            {% for cell in row.cells %}
+              {% if cell is none %}<td class="na">Not available</td>{% else %}<td class="price">₹{{ '{:,}'.format(cell) }}</td>{% endif %}
+            {% endfor %}
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+    <p class="note" style="margin-top:18px">
+      <strong>Area surcharge:</strong>
+      {% for zone, z in zones %}{{ zone }} {% if z.surcharge %}+₹{{ z.surcharge }}{% else %}₹0{% endif %} per tanker{% if not loop.last %} · {% endif %}{% endfor %}.
+      {% if express %}<strong>Express delivery</strong> (same day, within 2–3 hours) adds ₹{{ express.surcharge }} per order.{% endif %}
+    </p>
+  </div>
+</section>
+
+<section class="section alt" id="areas">
+  <div class="container">
+    <div class="section-head">
+      <span class="eyebrow">Service areas</span>
+      <h2>Across Bengaluru, and only Bengaluru</h2>
+      <p>We focus on one city so we can deliver on time. Don't see your locality? Tell us and we'll check.</p>
+    </div>
+    <div class="grid grid-3">
+      {% for zone, z in zones %}
+      <div class="card zone-card">
+        <h3>{{ zone }} <span>{% if z.surcharge %}+₹{{ z.surcharge }} / tanker{% else %}No surcharge{% endif %}</span></h3>
+        <div class="chips">{% for a in z.areas %}<span class="chip">{{ a.name }}</span>{% endfor %}</div>
+      </div>
+      {% endfor %}
+    </div>
+    <p class="center muted" style="margin-top:22px">Missing your area? <a href="{{ url_for('pages.contact') }}">Let us know</a>.</p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <div class="section-head">
+      <span class="eyebrow">Why TankerX</span>
+      <h2>Built to take the guesswork out of water</h2>
+    </div>
+    <div class="grid grid-3">
+      <div class="card feature"><div class="icon-bubble">{{ icon('tag') }}</div><h3>Upfront pricing</h3><p>See size, water type, area and slot charges itemised before you confirm.</p></div>
+      <div class="card feature"><div class="icon-bubble">{{ icon('calendar') }}</div><h3>Scheduled slots</h3><p>Book up to a week ahead in three-hour windows, with live availability.</p></div>
+      <div class="card feature"><div class="icon-bubble">{{ icon('bolt') }}</div><h3>Express delivery</h3><p>Out of water today? Request same-day express delivery within 2–3 hours, subject to availability.</p></div>
+      <div class="card feature"><div class="icon-bubble">{{ icon('truck') }}</div><h3>Track every order</h3><p>Status updates from placed to delivered, with driver and vehicle details once dispatched.</p></div>
+      <div class="card feature"><div class="icon-bubble">{{ icon('card') }}</div><h3>Flexible payment</h3><p>Pay by cash or UPI when the water arrives. No advance needed to book.</p></div>
+      <div class="card feature"><div class="icon-bubble">{{ icon('building') }}</div><h3>For apartments &amp; sites</h3><p>Regular or bulk supply for apartment communities, PGs, offices and construction sites.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="section alt" id="faq">
+  <div class="container">
+    <div class="section-head"><span class="eyebrow">FAQ</span><h2>Questions, answered</h2></div>
+    <div class="faq-list">
+      <details class="faq"><summary>Which areas do you deliver to?</summary><p>Only within Bengaluru. Choose your area and pincode at checkout and we'll tell you straight away if we can deliver there.</p></details>
+      <details class="faq"><summary>How quickly can I get a tanker?</summary><p>Scheduled slots can be booked up to a week ahead; same-day slots need about two hours' notice. For urgent needs, Express delivery aims to reach you within 2–3 hours when capacity allows.</p></details>
+      <details class="faq"><summary>Can I cancel or change my order?</summary><p>You can cancel online any time before your order is dispatched, from the Track order page. To change the slot or address, cancel and re-book, or call us.</p></details>
+      <details class="faq"><summary>How do I pay?</summary><p>Pay cash or UPI to the driver when the tanker arrives. Online payment is also available at checkout.</p></details>
+      <details class="faq"><summary>Is the water safe to drink?</summary><p>Choose <strong>Treated water</strong> for cooking and drinking. Borewell water is meant for everyday domestic use such as cleaning, flushing and gardening.</p></details>
+      <details class="faq"><summary>Which tanker size should I choose?</summary><p>For a single home, 3,000–6,000 litres usually covers a week or two. Apartments and PGs generally choose 10,000–12,000 litres. If you are unsure, <a href="{{ url_for('pages.contact') }}">ask us</a>.</p></details>
+      <details class="faq"><summary>What if I'm not home when it arrives?</summary><p>Add a landmark and any notes at checkout. Our driver will call the number you provide before arriving.</p></details>
+    </div>
+  </div>
+</section>
+
+<section class="section tight">
+  <div class="container">
+    <div class="cta-band">
+      <div><h2>Need water today?</h2><p>Order in about two minutes. Pay when it arrives.</p></div>
+      <a class="btn btn-accent" href="{{ url_for('pages.order') }}">Order a tanker</a>
+    </div>
+  </div>
+</section>
+{% endblock %}

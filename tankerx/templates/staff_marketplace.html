@@ -1,0 +1,9 @@
+{% extends "base.html" %}
+{% block title %}Marketplace approvals | TankerX staff{% endblock %}
+{% block head %}<meta name="robots" content="noindex">{% endblock %}
+{% block content %}
+<section class="page-head"><div class="container"><h1>Marketplace approvals</h1>
+  <p>Review partner applications and manage providers. <a href="/admin" style="color:#b9d0e2">← Back to admin dashboard</a></p></div></section>
+<div class="container wizard-wrap"><div id="staffBody" class="grid staff-body"><div class="loading-row"><div class="spinner dark"></div> Loading…</div></div></div>
+{% endblock %}
+{% block scripts %}<script src="{{ url_for('static', filename='js/staff-market.js') }}"></script>{% endblock %}
